@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Staging model for Jaffle Shop customers — 1:1 with raw_customers, rename/recast only."
+    columns:
+      - name: customer_id
+        description: "Primary key — one row per customer."
+        data_tests:
+          - unique
+          - not_null
