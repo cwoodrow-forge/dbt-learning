@@ -9,3 +9,27 @@ models:
         data_tests:
           - unique
           - not_null
+  - name: stg_orders
+    description: "Staging model for Jaffle Shop orders — 1:1 with raw_orders, rename/recast only."
+    columns:
+      - name: order_id
+        description: "Primary key — one row per order."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Foreign key to stg_customers.customer_id."
+        data_tests:
+          - not_null
+  - name: stg_payments
+    description: "Staging model for Jaffle Shop payments — 1:1 with raw_payments, rename/recast only."
+    columns:
+      - name: payment_id
+        description: "Primary key — one row per payment."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Foreign key to stg_orders.order_id."
+        data_tests:
+          - not_null
