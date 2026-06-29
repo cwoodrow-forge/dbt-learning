@@ -23,3 +23,5 @@ models:
   dbt_learning:
     staging:
       +materialized: view
+    intermediate:
+      +materialized: view
