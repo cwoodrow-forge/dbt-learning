@@ -1,4 +1,4 @@
--- Staging model: Jaffle Shop customers
+-- Staging model: customers
 -- Staging contract: 1:1 with the source, rename/recast only. No business logic.
 with source as (
 
