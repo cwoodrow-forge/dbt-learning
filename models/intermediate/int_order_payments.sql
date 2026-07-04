@@ -23,7 +23,7 @@ select
     orders.customer_id,
     orders.order_date,
     coalesce(order_total.total_payments, 0) as total_payments
-
 from orders
+
 left join order_total
-    on orders.order_id = order_total.order_id
+    on orders.order_id = order_total.order_id  -- (c) left join to preserve all orders, even those with no payments

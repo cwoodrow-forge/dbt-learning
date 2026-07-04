@@ -18,4 +18,4 @@ orders_per_customer as (
 
 )
 
-select * from orders_per_customer
+select * from orders_per_customer  -- returns one row per customer with their order statistics

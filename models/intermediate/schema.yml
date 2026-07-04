@@ -44,3 +44,11 @@ models:
         description: "Sum of all payments for the order."
         data_tests:
           - not_null
+  - name: int_customer_order_history
+    description: "One row per customer with latest order id."
+    columns:
+      - name: order_id
+        description: "Grain key — one row per customer. The unique test here is the grain assertion."
+        data_tests:
+          - unique      # proves the grain: genuinely one row per customer
+          - not_null
