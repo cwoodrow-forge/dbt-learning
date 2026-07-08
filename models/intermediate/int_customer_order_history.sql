@@ -11,5 +11,12 @@ select
     customer_id,
     order_date,                         
     row_number() over (partition by customer_id order by order_date, order_id) as order_seq_number,  -- (b) assigns a sequential number to latest order per customer
-    rank() over (partition by customer_id order by total_payments desc) as spend_rank_in_customer  -- (c) assigns a rank to latest order per customer    
+    rank() over (partition by customer_id order by total_payments desc) as spend_rank_in_customer,  -- (c) assigns a rank to latest order per customer    
+    lag(order_date) over (partition by customer_id order by order_date, order_id) as previous_order_date,
+    order_date - previous_order_date as days_since_last_order,
+    sum(total_payments) over 
+        (partition by customer_id 
+        order by order_date, order_id 
+        rows between unbounded preceding and current row
+        ) as running_spend
 from orders
