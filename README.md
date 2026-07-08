@@ -25,3 +25,7 @@ dbt seed       # load Jaffle Shop raw CSVs
 dbt run        # build models
 dbt test       # prove the contract
 ```
+## DuckDB
+duckdb /Users/Carl/dev/dbt-learning/jaffle_shop.duckdb
+.exit
+   

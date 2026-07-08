@@ -12,7 +12,8 @@ orders_per_customer as (
         customer_id,                          -- (a) the new grain key
         count(order_id) as lifetime_orders,      -- (b) aggregates orders — one number per customer
         min(order_date) as first_order_date,     -- (b) earliest order date — one date per customer
-        max(order_date) as latest_order_date     -- (b) latest order date — one date per customer
+        max(order_date) as latest_order_date,     -- (b) latest order date — one date per customer
+        row_number() over (partition by customer_id order by latest_order_date desc) as latest_order_seq_number  -- (c) assigns a sequential number to latest order per customer
     from orders
     group by customer_id                      -- declares the new grain
 
