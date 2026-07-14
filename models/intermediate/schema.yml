@@ -52,6 +52,10 @@ models:
         data_tests:
           - unique      # proves the grain: genuinely one row per customer
           - not_null
+      - name: days_since_last_order
+        description: "Number of days since the customer's previous order."
+        data_tests:
+          - not_null # ensures no null values for days since last order by coalescing nulls to 0 in the SQL model
       - name: running_spend
         description: "Running total of payments for the customer."
         data_tests:
