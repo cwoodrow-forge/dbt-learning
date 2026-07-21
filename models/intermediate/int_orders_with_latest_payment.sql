@@ -7,11 +7,12 @@ payments as (
 
 latest_payment as (
     select
+        p.order_id,
         p.payment_id,
         p.payment_method,
         p.amount
     from payments p
-    qualify row_number() over (partition by p.payment_id order by p.payment_id desc) = 1
+    qualify row_number() over (partition by p.order_id order by p.payment_id desc) = 1
 ),
 
 final as (
@@ -22,7 +23,7 @@ final as (
         lp.payment_method,
         lp.amount
     from orders o
-    left join latest_payment lp on o.order_id = lp.payment_id
+    left join latest_payment lp on o.order_id = lp.order_id
 )
 
 select * from final
