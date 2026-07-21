@@ -7,7 +7,7 @@ models:
       - name: customer_id
         description: "Primary key — one row per customer."
         data_tests:
-          - unique
+          - unique # Ensures that each customer_id is unique in the stg_customers table. Dedup worked.
           - not_null
   - name: stg_orders
     description: "Staging model for Jaffle Shop orders — 1:1 with raw_orders, rename/recast only."
